@@ -88,6 +88,6 @@ propose adding it.
 ## This project
 
 <!-- Filled in by /init-project. README size and whether audits fan out; which existing sections map to the four required parts; sections tied to code (e.g. a setup section that must match service files); numbers or counts that must stay current. Facts only; nothing sensitive in a public repo. -->
-- No README existed before the setup; Step 6 writes the first one.
+- README.md is about 4 KB (no fan-out). Its four required parts are the intro, "Getting it running locally", "Directory layout" and "Working with Claude Code". The repo has an MIT LICENSE (added by the setup).
 - The app is a 2016–2019 Express + Handlebars + MongoDB MVP pinned to Node 11; local setup steps must match `package.json`, `bin/www` and the environment variables `app.js` and `routes/index.js` read.
 - Seed data counts (200 companies from `companies.json`) come from `seed.js`; keep any number in the README in line with it.
