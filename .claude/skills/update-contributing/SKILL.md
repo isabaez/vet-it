@@ -72,3 +72,4 @@ propose adding it.
 - QA branch: `beta`. No service runs from this checkout, so nothing restarts after merging into it.
 - No deploy is set up today (the old Heroku app is gone); a showcase demo is planned.
 - No test runner, linter or CI checks exist yet, so there are no automated pre-PR checks.
+- CONTRIBUTING.md has no Releasing section yet (no deploy); add one when the showcase demo ships. Its only pre-PR check is `node --check`, matching CLAUDE.md › Commands.
