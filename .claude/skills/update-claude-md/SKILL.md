@@ -128,3 +128,6 @@ propose adding it.
 - CM path: `CLAUDE.md` at the repo root.
 - Stack: Node.js (engine pinned to 11.11.0), Express 4, Handlebars (`hbs`) views, Mongoose 5 with MongoDB, Passport (local, Facebook, LinkedIn), SendGrid, S3 uploads.
 - `.env` and `models/connect.js` are local-only (git-ignored) and must never be committed; `uploads/` is ignored too.
+- Official docs used (checked 2026-12-01): expressjs.com security and performance best practices, handlebarsjs.com expressions, MDN keyboard accessibility, the WCAG 2.2 quick reference and the APG modal dialog pattern.
+- Rules files: `.claude/rules/express.md` (app.js, bin/www, routes, views: escaping, sessions, redirects, errors) and `.claude/rules/accessibility.md` (views, public JS, style.css). `git-workflow.md` is managed by /init-project.
+- Line budget: CLAUDE.md 164 lines at setup. No convention exceptions approved; old code is left as is until the revamp issues replace it.
