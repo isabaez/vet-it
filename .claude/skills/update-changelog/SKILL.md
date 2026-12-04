@@ -125,3 +125,4 @@ dev: merge the changelog PR, then open the `[ production deploy ]` PR. If you ha
 - Public repository: keep secrets, personal data and private hosts out of entries.
 - History: 16 direct commits to `master` (2019-03-04 to 2021-02-11), no pull requests and no tags. The old Heroku deploys pushed `master` directly, so every commit counts as shipped on its own date.
 - No issue or PR numbers appear in the old commit messages.
+- CHANGELOG.md was backfilled by the setup: releases 2019-03-04 to 2021-02-11, refs are short commit hashes. Left out on purpose: 1a5834c (npm debug logs) and 0ac2b76 (comments). The first release (2019-03-04) is the import of the whole app.
