@@ -8,3 +8,7 @@ uploads
 views/.DS_Store
 
 routes/.DS_Store
+
+# Claude Code
+.claude/settings.local.json
+.claude/worktrees/
