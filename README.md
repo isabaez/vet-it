@@ -12,9 +12,6 @@ see CLAUDE.md › Gotchas) and a MongoDB server that Mongoose 5 supports (4.4 wo
 1. Install dependencies with `npm install` (`npm ci` fails: `npm-shrinkwrap.json` is out of sync with `package.json`).
 2. Create `.env` in the repo root (it is git-ignored) with these variables:
    - `mlab`: the MongoDB connection string.
-   - `faceBookClientID`, `faceBookClientSecret`, `linkedInClientID`, `linkedInClientSecret`: OAuth apps for social
-     login. The app won't start without the two client IDs; placeholder values are enough for the pages that need
-     no social login.
    - `sendgridAPIKey`: email for account verification and feedback.
    - `AWSKEY`, `AWSSecret`: S3 access for profile picture uploads.
 3. Optional: `node seed.js` writes 200 companies from `companies.json`, with sample reviews, jobs and programs, into
@@ -26,9 +23,9 @@ There are no tests yet.
 ## Directory layout
 
 ```text
-app.js           Express setup: views, session store, Passport strategies, routers
+app.js           Express setup: views, session store, Passport local strategy, routers
 bin/www          starts the HTTP server (port 3000 or PORT)
-routes/auth.js   register, login, Facebook and LinkedIn login, logout
+routes/auth.js   register, login, logout
 routes/index.js  every other page; routes below its "Authentication wall" need a login
 models/          Mongoose schemas (models.js)
 views/           Handlebars pages, rendered inside layout.hbs
