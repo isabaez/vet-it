@@ -77,5 +77,5 @@ Write `No source bugs found.` when there are none.
 
 <!-- Filled in by /init-project (Step 3). Test directories and file naming; the runner command; fixture and factory style; which gates are safe to run, from which directory and in what environment (e.g. a clean env without .env); which checks are networked, paid or slow and must be left to the dev. Facts only; no secret values; nothing sensitive if the repo is public. -->
 - No test runner, test files or CI exist yet; propose one (with a first smoke test of the public pages) rather than writing tests against an unset runner.
-- The app needs MongoDB and the OAuth client IDs just to start (Passport throws without them), so any test setup needs a throwaway database and dummy env values.
+- The app needs MongoDB (`mlab`) just to start, so any test setup needs a throwaway database; the SendGrid and AWS variables can be dummy values.
 - Not safe: `seed.js` and `npm start` (they connect to whatever `mlab` points at); leave them for the dev.

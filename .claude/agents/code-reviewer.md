@@ -79,7 +79,7 @@ a rule break; low = a clarity problem likely to cause a bug later.
 ## This project
 
 <!-- Filled in by /init-project (Step 3). Facts CLAUDE.md doesn't already state that sharpen a review: hot-spot files many parts depend on, invariants that are easy to break, read-only commands safe to run. Facts only; no secret values; nothing sensitive if the repo is public. -->
-- Hot spots: `routes/index.js` (about 1,500 lines, every page and form handler), `app.js` (Passport strategies, session store) and `models/models.js` (all Mongoose schemas); most pages depend on all three.
+- Hot spots: `routes/index.js` (about 1,500 lines, every page and form handler), `app.js` (Passport local strategy, session store) and `models/models.js` (all Mongoose schemas); most pages depend on all three.
 - Each page is a Handlebars view in `views/` plus a same-named script in `public/` (for example `views/dashboard.hbs` and `public/dashboard.js`); a change to an element id or route usually needs both.
 - `views/Not Used Views/`, `public/Not Used jquery/` and `routes/testing cleanup.js` are dead code; changes there don't ship.
 - No test runner, linter or build step exists. Safe read-only check once `node_modules` exists: `node --check <file>`.
