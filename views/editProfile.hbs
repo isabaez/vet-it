@@ -269,9 +269,7 @@
     <div class="corner"></div>
   </div>
   <div class="profile">
-  		{{#if user.facebookId}}
-  		<img class="circle" src="https://graph.facebook.com/{{user.facebookId}}/picture?type=large"></img>
-  		{{else if user.picture}}
+  		{{#if user.picture}}
   		<img class="circle" src="{{user.picture}}"></img>
   		{{else}}
   		<img class="circle" src="/images/profile.png"></img>
