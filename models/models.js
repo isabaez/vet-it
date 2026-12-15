@@ -7,17 +7,11 @@ var userSchema = mongoose.Schema({
 	password: {
 		type: String
 	},
-	facebookId: {
-		type: String
-	},
 	pocName: {
 		type: String,
 	},
 	pocDLine: {
 		type: String,
-	},
-	linkedinId: {
-		type: String
 	},
 	picture: {
 		type: String

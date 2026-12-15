@@ -223,20 +223,6 @@ module.exports = function(passport) {
         res.render('loginfail')
     })
 
-    router.get('/auth/facebook', passport.authenticate('facebook', {scope: 'email'}));
-
-    router.get('/auth/facebook/callback', passport.authenticate('facebook', { failureRedirect: '/' }), function(req, res) {
-        // Successful authentication, redirect home.
-        res.redirect('/dashboard');
-    });
-
-  router.get('/auth/linkedin', passport.authenticate('linkedin'));
-
-    router.get('/auth/linkedin/callback', passport.authenticate('linkedin', { failureRedirect: '/' }), function(req, res) {
-        // Successful authentication, redirect home.
-        res.redirect('/dashboard');
-    });
-
     // GET Logout page
     router.get('/logout', function(req, res) {
         req.logout();

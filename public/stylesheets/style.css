@@ -408,53 +408,6 @@ h2 {
   font-size: calc(10px + .3vw);
 }
 
-.paper .btn-danger{
-  background-color: #0077b5;
-  color: white;
-  border-color: #0077b5;
-}
-.paper .btn-danger:hover{
-  color:#0077b5;
-  background-color: transparent;
-  border-color: #0077b5;
-}
-
-.paper .btn-warning{
-  background-color: #135a8f;
-  border-color: #135a8f;
-  color: white;
-}
-
-.paper .btn-warning:active, .btn-warning.active, .open > .dropdown-toggle.btn-warning {
-    color: #ffffff;
-    background-color: #135a8f;
-    border-color: #135a8f;
-}
-
-.paper .btn-danger:active, .btn-danger.active, .open > .dropdown-toggle.btn-danger {
-    color: #ffffff;
-    background-color: #0077b5;
-    border-color: #0077b5;
-}
-
-.paper .btn-warning:hover{
-  background-color: transparent;
-  border-color: #135a8f;
-  color: #135a8f;
-}
-
-.paper .btn-danger:active:hover, .paper .btn-danger.active:hover, .paper .open > .dropdown-toggle.btn-danger:hover, .paper .btn-danger:active:focus, .paper .btn-danger.active:focus, .open > .paper .dropdown-toggle.btn-danger:focus, .paper .btn-danger:active.focus, .paper .btn-danger.active.focus, .paper .open > .dropdown-toggle.btn-danger.focus, .paper .btn-danger:focus, .paper .btn-danger.focus  {
-    color: #ffffff;
-    background-color: #123c5a;
-    border-color: #0077b5;
-}
-
-.paper .btn-warning:active:hover, .paper .btn-warning.active:hover, .paper .open > .dropdown-toggle.btn-warning:hover, .paper .btn-warning:active:focus, .paper .btn-warning.active:focus, .paper .open > .dropdown-toggle.btn-warning:focus, .paper .btn-warning:active.focus, .paper .btn-warning.active.focus, .paper .open > .dropdown-toggle.btn-warning.focus, .paper .btn-warning:focus, .paper .btn-warning.focus {
-    color: #ffffff;
-    background-color: #135a8f;
-    border-color: #135a8f;
-}
-
 #wrapper.toggled .paper {
     position: absolute;
     margin-right: -250px;

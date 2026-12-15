@@ -126,7 +126,7 @@ propose adding it.
 
 <!-- Filled in by /init-project. The CM path; the stack and the official docs used (with the date checked); the rules files and what each covers; the line budget; convention exceptions the dev approved. Facts only; nothing sensitive in a public repo. -->
 - CM path: `CLAUDE.md` at the repo root.
-- Stack: Node.js (engine pinned to 11.11.0), Express 4, Handlebars (`hbs`) views, Mongoose 5 with MongoDB, Passport (local, Facebook, LinkedIn), SendGrid, S3 uploads.
+- Stack: Node.js (engine pinned to 11.11.0), Express 4, Handlebars (`hbs`) views, Mongoose 5 with MongoDB, Passport (local only; Facebook and LinkedIn sign-in were removed in #17 and return under #10), SendGrid, S3 uploads.
 - `.env` and `models/connect.js` are local-only (git-ignored) and must never be committed; `uploads/` is ignored too.
 - Official docs used (checked 2026-12-01): expressjs.com security and performance best practices, handlebarsjs.com expressions, MDN keyboard accessibility, the WCAG 2.2 quick reference and the APG modal dialog pattern.
 - Rules files: `.claude/rules/express.md` (app.js, bin/www, routes, views: escaping, sessions, redirects, errors) and `.claude/rules/accessibility.md` (views, public JS, style.css). `git-workflow.md` is managed by /init-project.
