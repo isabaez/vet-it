@@ -8,16 +8,12 @@ var cookieParser = require('cookie-parser');
 var bodyParser = require('body-parser');
 var passport = require('passport');
 var LocalStrategy = require('passport-local');
-var FacebookStrategy = require('passport-facebook');
-var LinkedInStrategy = require('passport-linkedin-oauth2').Strategy;
 var mongoose = require('mongoose');
 var MongoStore = require('connect-mongo/es5')(session);
 var routes = require('./routes/index');
 var auth = require('./routes/auth');
 
 var User = require('./models/models').User;
-var Follow = require('./models/models').Follow;
-var Veteran = require('./models/models').Veteran;
 
 var app = express();
 // view engine setup
@@ -74,118 +70,6 @@ passport.use(new LocalStrategy(function(email, password, done) {
     });
   }
 ));
-
-passport.use(new FacebookStrategy({
-    clientID: process.env.faceBookClientID,
-    clientSecret: process.env.faceBookClientSecret,
-    callbackURL: "https://vetit.herokuapp.com/auth/facebook/callback",
-    profileFields: ['id', 'name', 'email', 'picture']
-  },
-  function(accessToken, refreshToken, profile, cb) {
-      //check user table for anyone with a facebook ID of profile.id
-      console.log(profile)
-      User.findOne({ email: profile.emails[0].value }, function(err, user) {
-          if (err) {
-              return cb(err);
-          }
-          //No user was found... so create a new user with values from Facebook (all the profile. stuff)
-          if (!user) {
-            u = new User({
-              email: profile.emails[0].value,
-              facebookId: profile.id,
-              picture: profile.photos[0].value,
-              date: new Date()
-            });
-            u.save(function(err, user) {
-                if (err) {
-                  cb(err)
-                }
-                else {
-                  var v = new Veteran({
-                    userId: user._id,
-                    firstName: profile.name.givenName,
-                    lastName: profile.name.familyName
-                  })
-                  v.save(function(err, veteran) {
-                    if(err) {
-                      cb(err)
-                    }
-                    var f = new Follow({
-                      userId: user._id,
-                      following: []
-                    })
-                    f.save(function(err, follow) {
-                      if (err) {
-                        cb(err)
-                      } else {
-                        return cb(err, u);
-                      }
-                    })
-                  })
-                }
-            })
-          } else {
-            //found user. Return
-            return cb(err, user);
-          }
-      });
-    }
-));
-
-passport.use(new LinkedInStrategy({
-  clientID: process.env.linkedInClientID,
-  clientSecret: process.env.linkedInClientSecret,
-  callbackURL: "https://vetit.herokuapp.com/auth/linkedin/callback",
-  scope: ['r_emailaddress', 'r_basicprofile'],
-  state: true
-}, function(accessToken, refreshToken, profile, done) {
-    //check user table for anyone with a facebook ID of profile.id
-    User.findOne({ email: profile.emails[0].value }, function(err, user) {
-        if (err) {
-            return done(err);
-        }
-        //No user was found... so create a new user with values from Facebook (all the profile. stuff)
-        if (!user) {
-          u = new User({
-            email: profile._json.email,
-            linkedinId: profile._json.id,
-            picture: profile._json.pictureUrls.values[0],
-            date: new Date()
-          });
-          u.save(function(err, user) {
-              if (err) {
-                done(err)
-              }
-              else {
-                var v = new Veteran({
-                  userId: user._id,
-                  firstName: profile._json.firstName,
-                  lastName: profile._json.lastName
-                })
-                v.save(function(err, veteran) {
-                  if(err) {
-                    done(err)
-                  }
-                  var f = new Follow({
-                    userId: user._id,
-                    following: []
-                  })
-                  f.save(function(err, follow) {
-                    if (err) {
-                      done(err)
-                    } else {
-                      return done(err, u);
-                    }
-                  })
-                })
-              }
-          })
-        } else {
-          //found user. Return
-          return done(err, user);
-        }
-    });
-  }));
 
 app.use('/', auth(passport));
 app.use('/', routes);

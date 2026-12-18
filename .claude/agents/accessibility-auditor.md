@@ -104,6 +104,6 @@ medium = an AA failure elsewhere; low = best practice.
 ## This project
 
 <!-- Filled in by /init-project (Step 3). The app URL(s) and how the dev starts the app (you never do); how the theme is chosen (OS preference, a toggle, an attribute or storage key); target viewports and devices; the minimum target size if above 24px; any contrast or lint script that's safe to run; pages worth checking. Facts only; no secret values; nothing sensitive if the repo is public. -->
-- App: http://localhost:3000, started by the dev with `npm start` on Node 11, a running MongoDB in `mlab` and dummy OAuth IDs; `seed.js` fills it with 200 companies.
+- App: http://localhost:3000, started by the dev with `npm start` on Node 11 with a running MongoDB in `mlab`; `seed.js` fills it with 200 companies.
 - Public pages work logged out: `/home`, `/FAQ`, `/companies`, `/schools`, `/search`, `/companyProfile/:id`, `/login`, `/register`. `/dashboard` and the review forms need a login.
 - Styling: Bootstrap 3 (CDN plus `public/stylesheets/bootstrap.css`) and `public/stylesheets/style.css`; no dark mode. Viewports: 375, 768, 1280.

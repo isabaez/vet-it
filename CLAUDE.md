@@ -66,9 +66,8 @@ restarts after a QA merge. Until the setup (2026) every change was a direct comm
 ## Architecture
 
 - **Entry:** `bin/www` starts the HTTP server around `app.js`, which sets up Handlebars, the session (stored in
-  MongoDB through `connect-mongo`), Passport (local, Facebook, LinkedIn strategies) and mounts `routes/auth.js` and
-  `routes/index.js` at `/`.
-- **Routes:** `routes/auth.js` has register, login, OAuth and logout. `routes/index.js` has every other page; the
+  MongoDB through `connect-mongo`), Passport (local strategy) and mounts `routes/auth.js` and `routes/index.js` at `/`.
+- **Routes:** `routes/auth.js` has register, login and logout. `routes/index.js` has every other page; the
   routes above its "Authentication wall" `router.use` (about line 730) are public, everything below needs a login.
 - **Data:** all schemas are in `models/models.js` (User, Veteran, Company, CompanyReview, InterviewReview,
   EducationReview, Follow, Question, Reply, JobOpening, Program). The connection string comes from `mlab` in `.env`
@@ -147,14 +146,13 @@ Fix each finding or list it as deferred in the PR body. Prefer these agents over
 
 ## Deployment
 
-None today. It used to run on Heroku from `master` (the OAuth callback URLs in `app.js` still point there). The
-revamp plans a demo at a subdomain of the dev's personal site, deployed from `master`.
+None today. It used to run on Heroku from `master`. The revamp plans a demo at a subdomain of the dev's personal
+site, deployed from `master`.
 
 ## Gotchas
 
 - **Node 11 only:** the abandoned `s3` package pulls in `graceful-fs@3`, which crashes on Node 12+ at startup
   ("primordials is not defined").
-- **Startup needs the OAuth IDs:** Passport throws if `faceBookClientID` or `linkedInClientID` is unset.
 - **Passwords are compared in plain text** in `app.js`'s LocalStrategy, and the session secret is the literal
   `"secret"`.
 - **`GET /cleanup` is public and deletes** unverified users older than a week (`routes/index.js`); it never responds.
