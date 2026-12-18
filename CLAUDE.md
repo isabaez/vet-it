@@ -158,5 +158,7 @@ site, deployed from `master`.
 - **`GET /cleanup` is public and deletes** unverified users older than a week (`routes/index.js`); it never responds.
 - **`bin/mongo`, `bin/mongod`, `bin/mongos` are committed** macOS x86_64 binaries (about 160 MB); the app doesn't
   use them.
-- **`.env` and `models/connect.js` are never committed** (both git-ignored); a 2019 `.env` is still in the public
-  history, so never quote old commits' contents.
+- **`.env` and `models/connect.js` are never committed** (both git-ignored, as are any `.env.*`, `*.env` and `.envrc`
+  except the templates `.env.example`, `.env.sample`, `.env.template` and `.env.dist`). A 2019 `.env` leaked into the
+  public history (#7 tracks its revocation and purge); clones, forks and GitHub's pull-request refs from before the
+  purge may still hold it, so never quote old commits' contents.

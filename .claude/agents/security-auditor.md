@@ -103,5 +103,5 @@ weakened; medium = hardening gap with a plausible path; low = defence in depth.
 - Data: veteran profiles (name, location, service branch, pay grade, MOS, gender, race), account emails and passwords, and company, interview and education reviews with salaries, all in MongoDB through `models/models.js`.
 - Known weak spots to treat as high: `app.js` compares passwords in plain text and uses a hard-coded session secret; `routes/index.js` handles uploads with `multer` into `uploads/` and then S3, and renders user-written reviews and questions.
 - Secrets by name only: `mlab` (MongoDB URI), `sendgridAPIKey` in `.env`, and `AWSKEY`/`AWSSecret` read in `routes/index.js` and `config/processMedia.js`. `.env` and `models/connect.js` are untracked and must stay that way.
-- An older `.env` with a SendGrid key and a database URI is in the public git history (2019); don't repeat its values anywhere.
+- A 2019 `.env` with a SendGrid key, Facebook and LinkedIn app secrets and a database URI leaked into the public git history (#7 tracks its revocation and purge); clones, forks and GitHub's pull-request refs from before the purge may still hold it, so don't repeat its values anywhere.
 - Dependencies date from 2016–2019 (Node 11 engine); `npm audit` is safe to run read-only once `node_modules` exists.
